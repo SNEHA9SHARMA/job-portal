@@ -1,0 +1,80 @@
+/* Home page container */
+.Home_page {
+  position: relative;
+  height: 71.01vh;
+  overflow: hidden;
+  display: flex;                 /* children in a row */
+  flex-direction: row;           /* left to right */
+  justify-content: space-between; /* spread left, center, right */
+  align-items: center;           /* vertical alignment */
+  padding: 20px;
+  font-weight: bolder;
+}
+
+/* Background GIF */
+.Home_page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("./sea1.gif"); 
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  z-index: -1; /* behind content */
+}
+.Home_page p{
+  color:azure;
+}
+/* Left div - company logos */
+.Companylogos {
+  display: flex;
+  flex-direction: column;
+  padding: 0%;
+  margin: 0%;
+ 
+}
+
+/* Center div - main display / heading */
+.Display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Right div - social links */
+.Social-Links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Typing text effect */
+.Home_page h1 {
+  font-size: 3rem;
+  white-space: nowrap; /*ensures text stays in one line*/
+  overflow: hidden; /*hides text outside the width*/
+  color: rgb(255, 255, 255);
+  border-right: 3px solid #000000; /*simulates a cursor*/
+  width: 0; /*at starting*/
+/*----------------------------------------------*/
+  /*  animation: name duration easing count;   --Format */
+  animation: typing 5s steps(30, end) infinite,  /*typing animation--grows width*/
+  blink 0.6s step-end infinite; /*blink animation--enables cursor blinking effect*/
+}
+/*         @keyframes----timeline of animation             */
+
+/* Typing animation */
+@keyframes typing {
+  0% { width: 0; }
+  60% { width: 20ch; }
+  100% { width: 20ch; }
+}
+
+/* Cursor blink */
+@keyframes blink {
+  50% { border-color: transparent; }
+}

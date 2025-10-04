@@ -1,0 +1,34 @@
+.page {
+    position: relative; /* so ::before can overlay */
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    height: 70vh;
+    font-family: monospace;
+    overflow: hidden; /* ensures ::before doesn't leak out */
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("./sea3.jpg") center/cover no-repeat;
+    opacity: 0.4; /* adjust for desired dimming */
+    z-index: -1; /* keep behind text */
+}
+.page form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-direction: column;
+}
+.page h1 {
+    font-size: 50px;
+    color: #ffffff;
+    white-space: nowrap;
+}

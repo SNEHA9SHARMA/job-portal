@@ -1,0 +1,129 @@
+.p-6{
+    display: flex;
+    flex-direction: column;
+
+    height: fit-content;
+    background-image: url("./sea.gif");
+    background-repeat: no-repeat;       /* stops repeating */
+    background-size: cover;             /* makes it cover entire div/page */
+    background-position: center;
+    color: #000000;
+    font-family: monospace;
+    
+}
+.space-y-3{
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two columns */
+  gap: 16px;
+}
+.space-y-3 li{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    color:#000000;
+    justify-content: left;
+
+    list-style-type: none;
+    width: 450px;
+    height: 180px;
+    margin-left: 50px;
+    padding: 10px 10px;
+    border-radius: 10px;
+    box-shadow: 4px 4px 10px 2px rgba(94, 94, 94, 0.612);
+    margin-bottom: 5px;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+.JobDescri{
+    text-align: left;
+}
+.p-6 button {
+  position: relative;
+  overflow: hidden; /* so sliding bg stays inside */
+  background-color: rgb(255, 141, 141);
+  color: white;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-weight: bolder;
+  padding: 5px;
+  width: 100px;
+  border: none;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* sliding overlay */
+.p-6 button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;            /* start outside left */
+  width: 100%;
+  height: 100%;
+  background-color: rgb(10, 131, 91); /* hover color */
+  transition: left 0.4s ease;         /* sliding animation */
+  z-index: -1;
+}
+
+.p-6 button:hover::before {
+  left: 0; /* slide in */
+}
+
+.p-6 button:hover {
+  color: white; /* keep text visible */
+}
+.borderp-2{
+    width: 200px;
+    margin-right: 20px;
+    height:20px;
+    
+}
+.borderp-3{
+    width: 200px;
+    margin-right: 20px;
+    height:25px;
+    
+}
+.swipe-container {
+  position: relative;
+  width: 280px;
+  height: 50px;
+ background: linear-gradient(to right, red 0%, #f0f0f0 0%);
+  border-radius: 30px;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  font-weight: 600;
+  color: #fff;
+  transition: background 0.1s linear;
+}
+
+.swipe-label {
+  position: absolute;
+  pointer-events: none;
+}
+
+.swipe-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 100%;
+  background: #2563eb;
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  line-height: 50px;
+  border-radius: 30px;
+  cursor: grab;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  transform: translateX(0px);
+  transition: background 0.2s;
+}
+
+.swipe-button:active {
+  cursor: grabbing;
+  background: #1e40af;
+}

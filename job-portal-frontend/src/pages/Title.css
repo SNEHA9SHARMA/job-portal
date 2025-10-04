@@ -1,0 +1,16 @@
+.Title{
+    color:brown;
+    font-size: 60px;
+    font-family: fantasy;
+    padding-right:20px;
+    
+    
+    
+}
+.Title_Bar{
+    display:flex;
+    background-color: aliceblue;
+    justify-content: center;
+    height: 80px;
+    
+}

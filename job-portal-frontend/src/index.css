@@ -1,0 +1,66 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+   background-color: darkgrey;
+  
+}
+.navbar{
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+.links{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  background-color: grey;
+  
+  border-bottom: 7px solid whitesmoke;
+  
+ 
+}
+.link{
+  
+  width: 200px;
+  padding: 10px;
+
+  color: whitesmoke;
+}
+.link:hover{
+  color: rgb(227, 240, 255);
+  text-shadow: 2px 2px 8px rgb(255, 6, 6);
+  text-decoration:none;
+}
+.link:active{
+  color: rgb(104, 174, 255);
+ 
+}
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+button{
+background-color: rgb(255, 255, 255);
+box-shadow: 4px 4px 10px 2px rgba(94, 94, 94, 0.612);
+border: 0px;
+border-radius: 8px;
+font-weight: 700;
+color: black;
+}
+button:hover{
+    cursor: pointer;
+    color: grey
+      
+}
+button:active{
+    box-shadow: -4px -4px 10px 2px rgba(94, 94, 94, 0.612);
+    border-top: 2px solid black;
+    border-right: 2px solid black;
+
+}
