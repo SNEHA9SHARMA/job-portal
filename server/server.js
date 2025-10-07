@@ -28,7 +28,7 @@ const recruiterRoutes=require("./routes/recruiterRoutes");
 // ✅ Use routes
 app.use("/api/auth", authRoutes);          // login & register
 app.use("/api/recruiter",recruiterRoutes);
-
+app.get("/favicon.ico", (req, res) => res.status(204));
 const pool= new Pool({
     user:"postgres",
     host:"localhost",

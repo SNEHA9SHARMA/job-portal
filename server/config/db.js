@@ -1,17 +1,15 @@
-// db.js
 const { Pool } = require("pg");
+require("dotenv").config(); // load .env
 
-// Create a connection pool
 const pool = new Pool({
-  user: "postgres",           // your DB username
-  host: "localhost",
-  database: "job_portal",     // your DB name
-  password: "Aks27han!",      // your DB password
-  port: 5432,
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false, // required by Neon
+  },
 });
 
 pool.on("connect", () => {
-  console.log("✅ Connected to PostgreSQL database");
+  console.log("✅ Connected to PostgreSQL (Neon)");
 });
 
 pool.on("error", (err) => {
