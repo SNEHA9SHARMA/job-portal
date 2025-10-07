@@ -37,6 +37,9 @@ const pool= new Pool({
     port: 5432,
 })
 // ====================JOBS=============================================
+app.get("/", (req, res) => {
+  res.send("🚀 Backend API is running...");
+});
 app.get("/api/jobs",async(req,res)=>{
     try{
         const result=await pool.query(`SELECT j.job_id, j.title,
