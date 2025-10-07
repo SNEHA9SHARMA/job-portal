@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import "./JobApplications.css";
+import "./Jobs.css";
 
 export default function JobApplication() {
   const navigate = useNavigate();

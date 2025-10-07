@@ -2,15 +2,21 @@
     color:brown;
     font-size: 60px;
     font-family: fantasy;
-    padding-right:20px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
     
     
     
 }
+.Title_Bar>div{
+    flex:1;
+}
 .Title_Bar{
     display:flex;
+    flex-direction:row;
+    align-items: center;
     background-color: aliceblue;
     justify-content: center;
-    height: 80px;
-    
+    height: 90px;
 }

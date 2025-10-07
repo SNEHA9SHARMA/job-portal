@@ -12,6 +12,22 @@ const PORT=5000;
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use(cors());
 app.use(bodyParser.json());
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, path.join(__dirname, "uploads/resumes")); // folder must exist
+  },
+  filename: function (req, file, cb) {
+    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+    cb(null, uniqueSuffix + "-" + file.originalname);
+  },
+});
+const authRoutes = require("./routes/authRoutes");
+const recruiterRoutes=require("./routes/recruiterRoutes");
+
+
+// ✅ Use routes
+app.use("/api/auth", authRoutes);          // login & register
+app.use("/api/recruiter",recruiterRoutes);
 
 const pool= new Pool({
     user:"postgres",
@@ -102,54 +118,8 @@ app.post("/api/register", async (req, res) => {
     res.status(500).json({ message: "Server error. Try again later." });
   }
 });
-app.post("/api/login", async (req, res) => {
-  try {
-    const { email, password } = req.body;
 
-    if (!email || !password) {
-      return res.status(400).json({ message: "Email and password are required!!"});
-    }
 
-    // Fetch user by email
-    const result = await pool.query("SELECT * FROM users WHERE email = $1", [email]);
-
-    if (result.rows.length === 0) {
-      return res.status(401).json({ message: "Invalid credentials!!" });
-    }
-
-    const user = result.rows[0];
-
-    // Compare entered password with hashed password
-    const isMatch = await bcrypt.compare(password, user.password_hash);
-    if (!isMatch) {
-      return res.status(401).json({message: "Invalid credentials!!" });
-    }
-
-    // Login successful, send user info (without password)
-    res.json({
-      message: "Login successful!!",
-      userId: user.user_id,
-      username: user.name,
-      role: user.role || "candidate",
-      recruiterId: user.role ==="recruiter"? user.recruiter_id : null,
-    });
-
-  } catch (err) {
-    console.error("❌ Login error:", err.message);
-    res.status(500).json({ error: "Server error, try again later" });
-  }
-});
-
-// ✅ Configure Multer storage (save files in uploads/resumes)
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, "uploads/resumes/"); // folder must exist
-  },
-  filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1E9);
-    cb(null, file.fieldname + "-" + uniqueSuffix + path.extname(file.originalname));
-  },
-});
 const upload = multer({ storage: storage });
 
 // ✅ Endpoint to apply for job with resume
@@ -180,54 +150,6 @@ app.use("/uploads/resumes", express.static(path.join(__dirname)));
 app.get("/:filename", (req, res) => {
   const filePath = path.join(__dirname, req.params.filename);
   res.download(filePath); // forces download
-});
-app.get("/api/recruiter/:recruiterId/dashboard", async (req, res) => {
-  const { recruiterId } = req.params;
-
-  try {
-    // 1. Get recruiter info
-    const recruiterRes = await pool.query(
-      `SELECT u.user_id, u.name as recruiter_name, r.company_name
-       FROM users u
-       JOIN recruiters r ON u.recruiter_id = r.recruiter_id
-       WHERE u.recruiter_id = $1`,
-      [recruiterId]
-    );
-
-    if (recruiterRes.rows.length === 0) {
-      return res.status(404).json({ message: "Recruiter not found" });
-    }
-
-    const recruiter = recruiterRes.rows[0];
-
-    // 2. Get all jobs posted by this recruiter
-    const jobsRes = await pool.query(
-      `SELECT j.job_id, j.title, j.description, j.location, j.employment_type, j.salary_range
-       FROM jobs j
-       WHERE j.recruiter_id = $1`,
-      [recruiterId]
-    );
-
-    const jobs = jobsRes.rows;
-
-    // 3. For each job, get candidates who applied
-    for (let job of jobs) {
-      const appsRes = await pool.query(
-        `SELECT a.application_id, a.status, u.user_id, u.name, u.email, a.resume_url
-         FROM applications a
-         JOIN users u ON a.user_id = u.user_id
-         WHERE a.job_id = $1`,
-        [job.job_id]
-      );
-      job.applicants = appsRes.rows;
-    }
-
-    res.json({ recruiter, jobs });
-
-  } catch (err) {
-    console.error("❌ Error fetching recruiter dashboard:", err.message);
-    res.status(500).json({ message: "Server error, try again later" });
-  }
 });
 
 app.listen(PORT,()=>{

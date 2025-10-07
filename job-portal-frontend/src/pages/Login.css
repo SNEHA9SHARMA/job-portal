@@ -4,11 +4,21 @@
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    height: 70vh;
+    height: 69.2vh;
+    width:100%;
     font-family: monospace;
     overflow: hidden; /* ensures ::before doesn't leak out */
 }
-
+.Login-box{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    width:300px;
+    background-color: white;
+    border-radius: 30px;
+    box-shadow: 4px 4px 10px 2px grey ;
+}
 .page::before {
     content: "";
     position: absolute;
@@ -16,16 +26,50 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: url("./sea3.jpg") center/cover no-repeat;
-    opacity: 0.4; /* adjust for desired dimming */
+    background: url("./sea4.gif") center/cover no-repeat;
+    opacity: 1; /* adjust for desired dimming */
     z-index: -1; /* keep behind text */
 }
 .page form{
     display: flex;
     justify-content: center;
     align-items: center;
-
     flex-direction: column;
+}
+.page input{
+    width: 197px;
+    border-radius: 0;
+    margin-bottom: 20px;
+}
+.page button{
+    width: 212px;
+    border:2px solid black;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    height: 30px;
+}
+.page button:hover{
+     width: 212px;
+    border:2px solid black;
+    background-color: #3d3d3dd4;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    height: 30px;
+}
+.page button:active{
+     width: 212px;
+   
+    background-color: #1b1b1b87;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    height: 30px;
+}
+.page h2{
+    background-color: #ffffff;
+    width:200px;
+    
 }
 .page h1 {
     font-size: 50px;

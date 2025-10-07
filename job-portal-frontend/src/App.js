@@ -4,10 +4,11 @@ import Nav from "./components/Navbar";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import JobApplication from "./pages/JobApplications";
+import JobApplication from "./pages/Jobs";
 import ApplyForm from "./pages/ApplyForm";
 import RecruiterDashboard from "./pages/RecruiterDashboard.js";
 import Title from "./pages/Title.js";
+import About from "./pages/About.js";
 import "./App.css";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
       <Title/>
       <Routes>
         <Route path="*" element={<Home />}/>
+        <Route path="/about" element={<About />}/>
         <Route path="/login" element={<Login />}/>
         <Route path="/register" element={<Register />}/>
         <Route path="/application" element={<JobApplication />}/>

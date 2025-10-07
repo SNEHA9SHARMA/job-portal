@@ -1,80 +1,158 @@
-/* Home page container */
+/* Page container */
 .Home_page {
-  position: relative;
-  height: 71.01vh;
-  overflow: hidden;
-  display: flex;                 /* children in a row */
-  flex-direction: row;           /* left to right */
-  justify-content: space-between; /* spread left, center, right */
-  align-items: center;           /* vertical alignment */
-  padding: 20px;
-  font-weight: bolder;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  text-align: center;
+  padding: 0;
+  margin: 0;
 }
 
-/* Background GIF */
-.Home_page::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("./sea1.gif"); 
-  background-repeat: no-repeat;
+/* Hero Section */
+.Hero {
+  background: url("./sea4.gif") no-repeat center center;
   background-size: cover;
-  background-position: center;
-  opacity: 0.6;
-  z-index: -1; /* behind content */
-}
-.Home_page p{
-  color:azure;
-}
-/* Left div - company logos */
-.Companylogos {
-  display: flex;
-  flex-direction: column;
-  padding: 0%;
-  margin: 0%;
- 
+  padding: 80px 20px;
+  color: white;
 }
 
-/* Center div - main display / heading */
-.Display {
+.Hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.Hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.cta-btn {
+  padding: 12px 25px;
+  font-size: 1rem;
+  background: #ff4da6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  background: #e60073;
+}
+
+/* Company Logos */
+.Companylogos {
+  height: 200px;
+  margin: 50px 0;
+  
+}
+
+.Companylogos h2 {
+  margin-bottom: 20px;
+}
+
+.logos {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
   align-items: center;
 }
 
-/* Right div - social links */
-.Social-Links {
+.logos img {
+  width: 140px;
+  height: auto;
+  transition: transform 0.3s;
+}
+
+.logos img:hover {
+  transform: scale(1.1);
+}
+
+/* Social Section */
+.Social{
+  text-align: center;
+  padding: 60px 20px;
+  background: #f9fbff;
+}
+
+.Social h2 {
+  margin-bottom: 20px;
+  color: #0056b3;
+}
+
+.social-icons .icons {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  justify-content: center;
+  gap: 25px;
 }
 
-/* Typing text effect */
-.Home_page h1 {
-  font-size: 3rem;
-  white-space: nowrap; /*ensures text stays in one line*/
-  overflow: hidden; /*hides text outside the width*/
-  color: rgb(255, 255, 255);
-  border-right: 3px solid #000000; /*simulates a cursor*/
-  width: 0; /*at starting*/
-/*----------------------------------------------*/
-  /*  animation: name duration easing count;   --Format */
-  animation: typing 5s steps(30, end) infinite,  /*typing animation--grows width*/
-  blink 0.6s step-end infinite; /*blink animation--enables cursor blinking effect*/
-}
-/*         @keyframes----timeline of animation             */
-
-/* Typing animation */
-@keyframes typing {
-  0% { width: 0; }
-  60% { width: 20ch; }
-  100% { width: 20ch; }
+.social-icons img {
+  width: 50px;
+  height: 50px;
+  margin-right: 10px;
+  filter: grayscale(100%);
+  transition: all 0.3s ease;
 }
 
-/* Cursor blink */
-@keyframes blink {
-  50% { border-color: transparent; }
+.social-icons img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.2);
+}
+/*.Social {
+  margin: 50px 0;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-icons img {
+  width: 60px;
+  transition: transform 0.3s;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}*/
+
+/* Footer */
+.footer {
+  background: #0a0a23;
+  color: white;
+  padding: 40px 20px;
+  margin-top: 50px;
+}
+
+.footer-top h2 {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.footer-links {
+  margin: 15px 0;
+}
+
+.footer-links a {
+  color: #ff4da6;
+  margin: 0 8px;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
 }

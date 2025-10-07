@@ -124,6 +124,6 @@
 }
 
 .swipe-button:active {
-  cursor: grabbing;
+  cursor:help;
   background: #1e40af;
 }

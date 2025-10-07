@@ -1,68 +1,128 @@
-import React,{useState} from "react";
-import { useNavigate } from "react-router-dom"; // import navigate
+import React, { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./Login.css"
+function Login() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+  const roleFromNavbar = queryParams.get("role"); // must come from Navbar
 
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [otp, setOtp] = useState("");
+  const [step, setStep] = useState(1);
+  const [message, setMessage] = useState("");
 
-function Login(){
-    const [email,setEmail]=useState("");
-    const[password, setPassword] =useState("");
-    const [message,setMessage] = useState("");
-    const navigate = useNavigate();
-    const handleSubmit = async (e) => {
-  e.preventDefault();
-  try {
-    const res = await fetch("http://localhost:5000/api/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    console.log("➡️ Submitting login with:", { email, password, roleFromNavbar });
 
-    const data = await res.json(); // read body once
-    
-    if (!res.ok) {
-      setMessage(data.message);
-      return;
-    }
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          password,
+          role: roleFromNavbar, // 🔒 only from navbar
+        }),
+      });
 
-    console.log("Login successful:", data);
-    setMessage(data.message);
-    // Save user info to localStorage
-    localStorage.setItem("userId", data.userId); // note: data.userId
-    localStorage.setItem("username", data.username);
-    localStorage.setItem("role", data.role);
-     if (data.role === "recruiter") {
-        localStorage.setItem("recruiterId",data.recruiterId);
-        navigate(`/recruiter/${data.recruiterId}/dashboard`); // redirect to recruiter dashboard
-      }else {
-        navigate("/"); // default home
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage(data.message);
+        return;
       }
-    // redirect or update state
-    // navigate("/dashboard");
 
-  } catch (err) {
-    console.error("Error during login:", err);
-    alert("Error during login. Check console for details.");
-    
-  }
-};
+      setMessage(data.message);
+      setStep(2); // proceed to OTP
+    } catch (err) {
+      console.error("Login error:", err);
+      setMessage("Server error. Try again later.");
+    }
+  };
 
-    return(
-        <div className="page" style={{maxwidth:"400px",margin:"auto",padding:"20px"}}>
-          <h1>Login</h1>
-          <form onSubmit={handleSubmit}>
-            <input type="email" placeholder="Email" value={email} onChange={(e)=> setEmail(e.target.value)} 
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, otp }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage(data.message);
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      const payload = JSON.parse(atob(data.token.split(".")[1]));
+      localStorage.setItem("role", payload.role);
+      localStorage.setItem("userId", payload.userId);
+      if (payload.recruiterId) localStorage.setItem("recruiterId", payload.recruiterId);
+
+      navigate(payload.role === "recruiter" ? `/recruiter/${payload.recruiterId}/dashboard` : "/");
+    } catch (err) {
+      console.error("OTP verification error:", err);
+      setMessage("Server error. Try again later.");
+    }
+  };
+
+  return (
+    <div className="page" style={{ maxWidth: "800px", margin: "auto", padding: "20px" }}>
+      <div className="Login-box">
+      <h2>Login <br/>as <br/>{roleFromNavbar}</h2>
+
+      {step === 1 && (
+        <form onSubmit={handleLogin}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
-             style={{display:"block",margin: "10px 0",padding: "8px",width:"200px"}}/><br/>
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-            
-            <input type="password" placeholder="Enter Password" value={password} onChange={(e)=> setPassword(e.target.value)} 
-            required style={{display:"block",margin: "10px 0",padding: "8px",width:"200px"}}/> <br/>
+          {/* Hidden role so it's always sent */}
+          <input type="hidden" value={roleFromNavbar} />
 
-            <button className="Login_button" type="submit" style={{display:"block",padding:"8px",marginTop:"10px",width:"90px",height:"40px",fontFamily:"cursive"}}>Login</button>
-          </form>
-          {message && <p style={{marginTop:"15px"}}>{message}</p>}
-        </div>
-    );
+          <button type="submit">Login</button>
+         <p>
+  Not yet registered?{" "} <br/>
+  <a href={`/register?role=${roleFromNavbar}`}>
+    Register here as {roleFromNavbar}
+  </a>
+</p>
+
+      
+        </form>
+      )}
+
+      {step === 2 && (
+        <form onSubmit={handleVerifyOtp}>
+          <input
+            type="text"
+            placeholder="Enter OTP"
+            value={otp}
+            onChange={(e) => setOtp(e.target.value)}
+            required
+          />
+          <button type="submit">Verify OTP</button>
+        </form>
+      )}
+
+      {message && <p>{message}</p>}
+    </div></div>
+  );
 }
 
 export default Login;
