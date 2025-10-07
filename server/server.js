@@ -29,13 +29,7 @@ const recruiterRoutes=require("./routes/recruiterRoutes");
 app.use("/api/auth", authRoutes);          // login & register
 app.use("/api/recruiter",recruiterRoutes);
 app.get("/favicon.ico", (req, res) => res.status(204));
-const pool= new Pool({
-    user:"postgres",
-    host:"localhost",
-    database:"job_portal",
-    password:"Aks27han!",
-    port: 5432,
-})
+
 // ====================JOBS=============================================
 app.get("/", (req, res) => {
   res.send("🚀 Backend API is running...");
